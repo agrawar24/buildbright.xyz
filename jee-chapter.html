@@ -189,6 +189,9 @@
         const subject =
             params.get("subject") || "physics";
 
+        const exam =
+            params.get("exam") || "main";
+
         const category =
             params.get("category") || "Mechanics";
 
@@ -466,8 +469,10 @@
            ========================================================= */
 
         const query =
+            "?exam=" +
+            encodeURIComponent(exam) +
 
-            "?subject=" +
+            "&subject=" +
             encodeURIComponent(subject) +
 
             "&category=" +

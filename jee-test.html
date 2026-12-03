@@ -421,6 +421,9 @@
     <script src="jee-math-questions.js"></script>
     <script src="jee-chemistry-questions.js"></script>
     <script src="jee-question-loader.js"></script>
+    <script src="jee-main-math-questions.js"></script>
+    <script src="jee-advanced-math-questions.js"></script>
+    <script src="jee-course-math-questions.js"></script>
 
     <script>
 
@@ -434,6 +437,9 @@
 
         const subject =
             params.get("subject") || "physics";
+
+        const exam =
+            params.get("exam") || "main";
 
         const category =
             params.get("category") || "Mechanics";
@@ -451,7 +457,7 @@
         let questions = [];
 
 
-        questions = getJeeQuestions(subject, chapter, "test");
+        questions = getJeeCourseQuestions(subject, chapter, "test", exam);
 
 
         if (questions.length === 0) {
@@ -524,8 +530,10 @@
 
 
         const chapterQuery =
+            "?exam=" +
+            encodeURIComponent(exam) +
 
-            "?subject=" +
+            "&subject=" +
             encodeURIComponent(subject) +
 
             "&category=" +

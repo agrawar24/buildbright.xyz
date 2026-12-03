@@ -142,7 +142,8 @@
                         "Sequences and Series",
                         "Permutations and Combinations",
                         "Binomial Theorem",
-                        "Matrices and Determinants"
+                        "Matrices",
+                        "Determinants"
                     ],
 
                     "Coordinate Geometry": [
@@ -155,7 +156,7 @@
 
                     "Calculus": [
                         "Limits and Continuity",
-                        "Differentiability",
+                        "Differentiability and Derivatives",
                         "Applications of Derivatives",
                         "Indefinite Integration",
                         "Definite Integration",
@@ -164,16 +165,12 @@
                     ],
 
                     "Vectors & 3D Geometry": [
-                        "Vectors",
                         "Vector Algebra",
-                        "Three-Dimensional Geometry",
-                        "Lines in Space",
-                        "Planes"
+                        "Three-Dimensional Geometry"
                     ],
 
                     "Trigonometry": [
                         "Trigonometric Functions",
-                        "Trigonometric Identities",
                         "Inverse Trigonometric Functions"
                     ],
 
@@ -309,6 +306,11 @@
            ========================================================= */
 
         const params = new URLSearchParams(window.location.search);
+        const exam = (
+            params.get("exam") ||
+            sessionStorage.getItem("buildbrightJeeExam") ||
+            "main"
+        ).toLowerCase();
 
         let subjectKey = params.get("subject") || "mathematics";
 
@@ -430,7 +432,9 @@
                 */
 
                 chapterRow.href =
-                    "jee-chapter.html?subject=" +
+                    "jee-chapter.html?exam=" +
+                    encodeURIComponent(exam) +
+                    "&subject=" +
                     encodeURIComponent(subjectKey) +
                     "&category=" +
                     encodeURIComponent(category) +

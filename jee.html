@@ -113,7 +113,8 @@
                         <span>Mock Tests</span>
                     </div>
 
-                    <a href="#subjects" class="jee-card-link">
+                    <a href="#subjects" class="jee-card-link"
+                        onclick="sessionStorage.setItem('buildbrightJeeExam', 'main')">
                         Start JEE Main →
                     </a>
 
@@ -146,7 +147,8 @@
                         <span>Advanced Mock Tests</span>
                     </div>
 
-                    <a href="#subjects" class="jee-card-link">
+                    <a href="#subjects" class="jee-card-link"
+                        onclick="sessionStorage.setItem('buildbrightJeeExam', 'advanced')">
                         Prepare for Advanced →
                     </a>
 
@@ -179,7 +181,8 @@
 
                 <!-- MATHEMATICS -->
 
-                <a href="jee-subject.html?subject=mathematics" class="jee-main-subject-card">
+                <a href="jee-subject.html?subject=mathematics" class="jee-main-subject-card"
+                    onclick="this.href='jee-subject.html?subject=mathematics&exam=' + (sessionStorage.getItem('buildbrightJeeExam') || 'main')">
 
                     <div class="jee-main-subject-icon math">
                         π

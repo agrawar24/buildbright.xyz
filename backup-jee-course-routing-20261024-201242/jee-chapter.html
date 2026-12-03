@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BuildBright JEE Chapter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="jee-chapter-page">
+
+    <header class="jee-nav">
+
+        <a href="index.html" class="jee-logo">
+            BuildBright
+        </a>
+
+        <nav>
+            <a href="courses.html">Math</a>
+            <a href="jee.html" class="active">JEE Prep</a>
+            <a href="index.html#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="chapter-page-hero">
+
+            <div class="chapter-hero-inner">
+
+                <a id="backToSubject" href="jee.html" class="chapter-back">
+                    ← Back to Subject
+                </a>
+
+                <div class="chapter-breadcrumb">
+
+                    <span id="breadcrumbSubject">Physics</span>
+                    <span>›</span>
+                    <span id="breadcrumbCategory">Mechanics</span>
+
+                </div>
+
+                <h1 id="chapterTitle">
+                    Kinematics
+                </h1>
+
+                <p id="chapterDescription">
+                    Build a complete understanding of this chapter through
+                    concepts, worked examples and JEE-level problem solving.
+                </p>
+
+                <div class="chapter-overview-stats">
+
+                    <div>
+                        <strong id="lessonCount">0</strong>
+                        <span>Lessons</span>
+                    </div>
+
+                    <div>
+                        <strong>Practice</strong>
+                        <span>JEE Problems</span>
+                    </div>
+
+                    <div>
+                        <strong>Test</strong>
+                        <span>Chapter Assessment</span>
+                    </div>
+
+                </div>
+
+                <div class="chapter-main-progress">
+
+                    <div>
+                        <strong>Chapter Progress</strong>
+                        <span id="chapterProgressText">0% complete</span>
+                    </div>
+
+                    <div class="chapter-main-progress-track">
+                        <div id="chapterProgressFill"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="chapter-content">
+
+            <div class="chapter-content-heading">
+
+                <div>
+                    <span>CHAPTER CONTENT</span>
+                    <h2>Learn the Chapter</h2>
+                </div>
+
+                <p>
+                    Work through the lessons in order,
+                    then test your understanding.
+                </p>
+
+            </div>
+
+
+            <div id="lessonList" class="chapter-lesson-list">
+            </div>
+
+
+            <div class="chapter-actions">
+
+                <a id="practiceLink" href="#" class="chapter-action-card practice">
+
+                    <div class="chapter-action-icon">✓</div>
+
+                    <span>AFTER THE LESSONS</span>
+
+                    <h3>Chapter Practice</h3>
+
+                    <p>
+                        Apply what you learned with
+                        JEE-style practice problems.
+                    </p>
+
+                    <div class="chapter-action-link">
+                        Start Practice →
+                    </div>
+
+                </a>
+
+
+                <a id="testLink" href="#" class="chapter-action-card test">
+
+                    <div class="chapter-action-icon">★</div>
+
+                    <span>CHECK YOUR MASTERY</span>
+
+                    <h3>Chapter Test</h3>
+
+                    <p>
+                        Test your understanding under
+                        timed conditions.
+                    </p>
+
+                    <div class="chapter-action-link">
+                        Take Chapter Test →
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="jee-footer">
+
+        <div>
+            <a href="index.html">BuildBright</a>
+            <p>Learn deeply. Aim higher.</p>
+        </div>
+
+        <span>© 2026 BuildBright</span>
+
+    </footer>
+
+
+    <script src="jee-physics-lessons.js"></script>
+
+    <script>
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const subject =
+            params.get("subject") || "physics";
+
+        const exam =
+            params.get("exam") || "main";
+
+        const category =
+            params.get("category") || "Mechanics";
+
+        const chapter =
+            params.get("chapter") || "Kinematics";
+
+
+        const subjectNames = {
+            mathematics: "Mathematics",
+            physics: "Physics",
+            chemistry: "Chemistry"
+        };
+
+        const subjectName =
+            subjectNames[subject] || "JEE";
+
+
+        /* =========================================================
+           DEFAULT LESSONS
+           ========================================================= */
+
+        const defaultLessons = [
+
+            {
+                title: "Introduction and Core Concepts",
+                description:
+                    "Understand the fundamental ideas and terminology."
+            },
+
+            {
+                title: "Key Principles and Formulas",
+                description:
+                    "Learn the important relationships, rules and formulas."
+            },
+
+            {
+                title: "Worked Examples",
+                description:
+                    "Study step-by-step solutions to representative problems."
+            },
+
+            {
+                title: "JEE Main Problem Solving",
+                description:
+                    "Apply the chapter concepts to JEE Main-level questions."
+            },
+
+            {
+                title: "JEE Advanced Problem Solving",
+                description:
+                    "Develop deeper reasoning with challenging multi-concept problems."
+            },
+
+            {
+                title: "Chapter Review",
+                description:
+                    "Review the most important ideas before practice and testing."
+            }
+
+        ];
+
+
+        /* =========================================================
+           LOAD REAL CHAPTER DATA WHEN AVAILABLE
+           ========================================================= */
+
+        let chapterData = null;
+
+        if (
+            subject === "physics" &&
+            typeof jeePhysicsLessons !== "undefined" &&
+            jeePhysicsLessons[chapter]
+        ) {
+            chapterData =
+                jeePhysicsLessons[chapter];
+        }
+
+
+        const lessons =
+            chapterData
+                ? chapterData.lessons
+                : defaultLessons;
+
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        document.title =
+            chapter + " | BuildBright JEE";
+
+        document.getElementById("breadcrumbSubject")
+            .textContent =
+            subjectName;
+
+        document.getElementById("breadcrumbCategory")
+            .textContent =
+            category;
+
+        document.getElementById("chapterTitle")
+            .textContent =
+            chapter;
+
+        document.getElementById("lessonCount")
+            .textContent =
+            lessons.length;
+
+
+        if (chapterData && chapterData.description) {
+
+            document.getElementById("chapterDescription")
+                .textContent =
+                chapterData.description;
+
+        }
+
+
+        /* =========================================================
+           BACK BUTTON
+           ========================================================= */
+
+        document.getElementById("backToSubject").href =
+            "jee-subject.html?subject=" +
+            encodeURIComponent(subject);
+
+
+        /* =========================================================
+           COMPLETION
+           ========================================================= */
+
+        function lessonCompletionKey(number) {
+
+            return (
+                "jee-complete-" +
+                subject + "-" +
+                category + "-" +
+                chapter + "-" +
+                number
+            );
+
+        }
+
+
+        function isLessonComplete(number) {
+
+            try {
+
+                return (
+                    localStorage.getItem(
+                        lessonCompletionKey(number)
+                    ) === "true"
+                );
+
+            } catch (error) {
+
+                return false;
+
+            }
+
+        }
+
+
+        let completedLessons = 0;
+
+        lessons.forEach((lesson, index) => {
+
+            if (isLessonComplete(index + 1)) {
+                completedLessons++;
+            }
+
+        });
+
+
+        const progressPercent =
+            lessons.length
+                ? Math.round(
+                    (completedLessons / lessons.length) * 100
+                )
+                : 0;
+
+
+        document.getElementById("chapterProgressText")
+            .textContent =
+            progressPercent + "% complete";
+
+
+        document.getElementById("chapterProgressFill")
+            .style.width =
+            progressPercent + "%";
+
+
+        /* =========================================================
+           LESSON LIST
+           ========================================================= */
+
+        const lessonList =
+            document.getElementById("lessonList");
+
+
+        lessons.forEach((lesson, index) => {
+
+            const lessonNumber =
+                index + 1;
+
+            const completed =
+                isLessonComplete(lessonNumber);
+
+
+            const lessonRow =
+                document.createElement("a");
+
+
+            lessonRow.className =
+                "chapter-lesson-row";
+
+
+            lessonRow.href =
+                "jee-lesson.html?subject=" +
+                encodeURIComponent(subject) +
+
+                "&category=" +
+                encodeURIComponent(category) +
+
+                "&chapter=" +
+                encodeURIComponent(chapter) +
+
+                "&lesson=" +
+                lessonNumber;
+
+
+            lessonRow.innerHTML = `
+
+        <div class="lesson-number">
+            ${String(lessonNumber).padStart(2, "0")}
+        </div>
+
+        <div class="lesson-row-info">
+
+            <span>
+                LESSON ${lessonNumber}
+            </span>
+
+            <h3>
+                ${lesson.title}
+            </h3>
+
+            <p>
+                ${lesson.description}
+            </p>
+
+        </div>
+
+        <div class="lesson-status">
+
+            <span>
+                ${completed ? "COMPLETED" : "NOT STARTED"}
+            </span>
+
+        </div>
+
+        <div class="lesson-arrow">
+            →
+        </div>
+
+    `;
+
+
+            lessonList.appendChild(lessonRow);
+
+        });
+
+
+        /* =========================================================
+           PRACTICE + TEST
+           ========================================================= */
+
+        const query =
+            "?exam=" +
+            encodeURIComponent(exam) +
+
+            "&subject=" +
+            encodeURIComponent(subject) +
+
+            "&category=" +
+            encodeURIComponent(category) +
+
+            "&chapter=" +
+            encodeURIComponent(chapter);
+
+
+        document.getElementById("practiceLink").href =
+            "jee-practice.html" + query;
+
+
+        document.getElementById("testLink").href =
+            "jee-test.html" + query;
+
+    </script>
+
+</body>
+
+</html>
